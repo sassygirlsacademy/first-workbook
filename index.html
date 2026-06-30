@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slay Workbook — Desperate Housewives</title>
+    <style>
+        /* ===== ОБЩИЙ СТИЛЬ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fce4ec 0%, #f8bbd0 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .workbook {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 40px 40px 30px 30px;
+            padding: 35px 30px 45px;
+            box-shadow: 0 20px 40px rgba(180, 60, 80, 0.3),
+                        0 0 0 2px #f48fb1 inset,
+                        0 0 0 4px #fff8f8 inset;
+            position: relative;
+        }
+
+        /* ===== ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ ===== */
+        .workbook::before {
+            content: "✨";
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 40px;
+            text-shadow: 0 4px 10px rgba(255, 215, 0, 0.6);
+        }
+        .workbook::after {
+            content: "🍸";
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            font-size: 40px;
+            text-shadow: 0 4px 10px rgba(255, 215, 0, 0.6);
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.6rem;
+            color: #880e4f;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0 #f8bbd0, 0 0 20px #ff80ab80;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ad1457;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            border-bottom: 2px dashed #f06292;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* ===== ВИДЕО ===== */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(136, 14, 79, 0.3);
+            margin-bottom: 30px;
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ===== ПОЛЕЗНЫЕ СЛОВА ===== */
+        .vocab {
+            background: #fff0f3;
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 25px;
+            border-left: 8px solid #ec407a;
+            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.15);
+        }
+        .vocab h3 {
+            color: #880e4f;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .vocab-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 25px;
+        }
+        .vocab-item {
+            font-size: 0.95rem;
+            background: white;
+            padding: 4px 14px 4px 10px;
+            border-radius: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .vocab-item strong {
+            color: #c2185b;
+            font-weight: 700;
+        }
+        .vocab-item span {
+            color: #555;
+            font-style: italic;
+            margin-left: 5px;
+        }
+
+        /* ===== ТЕКСТ ===== */
+        .text-block {
+            background: #faf0f2;
+            padding: 20px 24px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #f8bbd0;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.08);
+            line-height: 1.7;
+            color: #3e1a24;
+            font-size: 1rem;
+        }
+        .text-block p {
+            margin-bottom: 12px;
+        }
+        .text-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== ЗАДАНИЕ ===== */
+        .task-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #880e4f;
+            margin-top: 10px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #f06292;
+            padding-bottom: 10px;
+        }
+        .task-title small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #ad1457;
+            background: #ffe0e7;
+            padding: 2px 14px;
+            border-radius: 30px;
+        }
+
+        .questions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .question-item {
+            background: white;
+            border-radius: 18px;
+            padding: 14px 20px;
+            box-shadow: 0 4px 12px rgba(136, 14, 79, 0.08);
+            border: 2px solid #f8bbd0;
+            transition: 0.25s;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .question-item:hover {
+            border-color: #ec407a;
+            box-shadow: 0 6px 16px rgba(233, 30, 99, 0.15);
+        }
+
+        .question-text {
+            font-weight: 500;
+            color: #2c0f16;
+            flex: 1 1 60%;
+            padding-right: 15px;
+            font-size: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-choice {
+            padding: 8px 22px;
+            border-radius: 40px;
+            border: 2px solid #ce93d8;
+            background: transparent;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #6a1b4d;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            min-width: 70px;
+        }
+        .btn-choice:hover {
+            background: #f3e5f5;
+            transform: scale(1.02);
+        }
+        .btn-choice.selected-true {
+            background: #a5d6a7;
+            border-color: #2e7d32;
+            color: #1e4a22;
+            box-shadow: 0 0 0 2px #a5d6a7 inset;
+        }
+        .btn-choice.selected-false {
+            background: #ef9a9a;
+            border-color: #b71c1c;
+            color: #7f0000;
+            box-shadow: 0 0 0 2px #ef9a9a inset;
+        }
+
+        /* состояния после проверки */
+        .question-item.correct .btn-choice.selected-true,
+        .question-item.correct .btn-choice.selected-false {
+            background: #a5d6a7 !important;
+            border-color: #2e7d32 !important;
+            color: #1e4a22 !important;
+        }
+        .question-item.wrong .btn-choice.selected-true,
+        .question-item.wrong .btn-choice.selected-false {
+            background: #ef9a9a !important;
+            border-color: #b71c1c !important;
+            color: #7f0000 !important;
+        }
+        .question-item .btn-choice:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* кнопка проверки */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .btn-check {
+            background: #d81b60;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 44px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.4);
+            transition: 0.25s;
+            border: 2px solid #f06292;
+        }
+        .btn-check:hover {
+            transform: scale(1.04);
+            background: #c2185b;
+            box-shadow: 0 10px 28px rgba(216, 27, 96, 0.5);
+        }
+        .btn-check:active {
+            transform: scale(0.96);
+        }
+        .btn-check:disabled {
+            opacity: 0.5;
+            transform: scale(0.98);
+            pointer-events: none;
+        }
+
+        .btn-reset {
+            background: #f8bbd0;
+            border: 2px solid #ad1457;
+            border-radius: 50px;
+            padding: 14px 34px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #880e4f;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-reset:hover {
+            background: #f48fb1;
+            transform: scale(1.02);
+        }
+
+        /* ===== РЕЗУЛЬТАТ ===== */
+        .result-box {
+            margin-top: 28px;
+            background: #fff0f3;
+            border-radius: 30px;
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #880e4f;
+            border: 2px dashed #ec407a;
+            display: none;
+        }
+        .result-box.show {
+            display: block;
+        }
+        .result-box .score {
+            font-size: 2rem;
+            color: #d81b60;
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 650px) {
+            .workbook {
+                padding: 20px 15px 30px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .question-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .question-text {
+                padding-right: 0;
+                flex: 1 1 auto;
+            }
+            .btn-group {
+                justify-content: flex-end;
+            }
+            .btn-choice {
+                padding: 6px 16px;
+                min-width: 60px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .btn-group {
+                justify-content: center;
+            }
+            .action-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-check, .btn-reset {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ===== БЛЁСТКИ (декор) ===== */
+        .glitter {
+            display: inline-block;
+            animation: sparkle 2.4s infinite alternate;
+        }
+        @keyframes sparkle {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="workbook">
+
+        <h1>🍸 Slay Workbook</h1>
+        <div class="subhead">Desperate Housewives · Vanity Fair 2005</div>
+
+        <!-- ВИДЕО -->
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/nMpnXFxrJRc" 
+                    title="YouTube video" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- ПОЛЕЗНЫЕ СЛОВА -->
+        <div class="vocab">
+            <h3>📖 Helpful words</h3>
+            <div class="vocab-grid">
+                <span class="vocab-item"><strong>tension</strong> <span>— напряжение</span></span>
+                <span class="vocab-item"><strong>magazine</strong> <span>— журнал</span></span>
+                <span class="vocab-item"><strong>cover</strong> <span>— обложка</span></span>
+                <span class="vocab-item"><strong>representative</strong> <span>— представитель</span></span>
+                <span class="vocab-item"><strong>arrive</strong> <span>— прибывать</span></span>
+                <span class="vocab-item"><strong>chaotic</strong> <span>— хаотичный</span></span>
+                <span class="vocab-item"><strong>fold</strong> <span>— складывать</span></span>
+            </div>
+        </div>
+
+        <!-- ТЕКСТ -->
+        <div class="text-block">
+            <p><strong>Read the text:</strong></p>
+            <p>The most famous example of tension happened during a <em>Vanity Fair</em> photoshoot in 2005. The magazine's cover said: <em>"You Won't Believe What It Took Just To Get This Photo!"</em></p>
+            <p>Here's what happened: Before the shoot, an ABC representative told the stylist: <em>"Do not let Teri go to wardrobe first"</em>. But Hatcher already had a plan. She chose her outfit and her position in the photo.</p>
+            <p>When Marcia Cross arrived, she saw Hatcher in the centre wearing the red swimsuit she wanted. Cross was very annoyed.</p>
+            <p>The situation was very stressful. Eva Longoria sent messages to the representative saying: <em>"Everything is not fine"</em>.</p>
+            <p>In the end, they put Nicolette Sheridan in the centre. The shoot was chaotic, tiring, and everyone felt exhausted.</p>
+            <p>When the cover was folded, Felicity Huffman and Marcia Cross weren't even visible. Many people were disappointed and annoyed by this.</p>
+        </div>
+
+        <!-- ЗАДАНИЕ TRUE / FALSE -->
+        <div class="task-title">
+            🎯 True or False?
+            <small>choose the correct option</small>
+        </div>
+
+        <div class="questions" id="questionsContainer">
+            <!-- Каждый вопрос будет вставлен через JS (для удобства) -->
+        </div>
+
+        <div class="action-row">
+            <button class="btn-check" id="checkBtn">💋 Проверить</button>
+            <button class="btn-reset" id="resetBtn">⟳ Заново</button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            ✨ Ваш результат: <span class="score" id="scoreDisplay">0</span> / 8
+            <span id="feedbackMsg"></span>
+        </div>
+
+        <div style="margin-top: 25px; text-align: center; font-size: 0.8rem; color: #ad1457; opacity: 0.7; border-top: 1px solid #f8bbd0; padding-top: 12px;">
+            💅 Stay slay, honey!
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Данные вопросов
+            const questions = [
+                { text: "The Vanity Fair photoshoot happened in 2005.", correct: true },
+                { text: "The ABC representative told Teri Hatcher to go to wardrobe first.", correct: false },
+                { text: "Marcia Cross was happy when she saw Teri Hatcher in the centre.", correct: false },
+                { text: "Eva Longoria said: 'Everything is fine'.", correct: false },
+                { text: "Nicolette Sheridan was put in the centre of the photo.", correct: true },
+                { text: "The photoshoot was peaceful and relaxing.", correct: false },
+                { text: "Felicity Huffman and Marcia Cross were visible on the folded cover.", correct: false },
+                { text: "Everyone was happy with the final photo.", correct: false }
+            ];
+
+            const container = document.getElementById('questionsContainer');
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultBox = document.getElementById('resultBox');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const feedbackMsg = document.getElementById('feedbackMsg');
+
+            let selected = []; // массив: null или true/false для каждого вопроса
+            let checked = false; // была ли проверка
+
+            // Функция рендеринга вопросов
+            function renderQuestions() {
+                container.innerHTML = '';
+                questions.forEach((q, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'question-item';
+                    div.dataset.index = index;
+                    div.dataset.correct = q.correct;
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'question-text';
+                    textSpan.textContent = `${index+1}. ${q.text}`;
+
+                    const btnGroup = document.createElement('div');
+                    btnGroup.className = 'btn-group';
+
+                    // Кнопка True
+                    const btnTrue = document.createElement('button');
+                    btnTrue.className = 'btn-choice';
+                    btnTrue.textContent = 'True';
+                    btnTrue.dataset.value = 'true';
+                    // Кнопка False
+                    const btnFalse = document.createElement('button');
+                    btnFalse.className = 'btn-choice';
+                    btnFalse.textContent = 'False';
+                    btnFalse.dataset.value = 'false';
+
+                    // Обработчики клика на выбор
+                    btnTrue.addEventListener('click', function(e) {
+                        if (checked) return; // если уже проверено, не даём менять
+                        const idx = parseInt(div.dataset.index);
+                        // снимаем выделение с обоих
+                        btnTrue.classList.remove('selected-true', 'selected-false');
+                        btnFalse.classList.remove('selected-true', 'selected-false');
+                        // добавляем класс выбранного
+                        btnTrue.classList.add('selected-true');
+                        selected[idx] = true;
+                        // убираем стили правильности (если они были)
+                        div.classList.remove('correct', 'wrong');
+                    });
+
+                    btnFalse.addEventListener('click', function(e) {
+                        if (checked) return;
+                        const idx = parseInt(div.dataset.index);
+                        btnTrue.classList.remove('selected-true', 'selected-false');
+                        btnFalse.classList.remove('selected-true', 'selected-false');
+                        btnFalse.classList.add('selected-false');
+                        selected[idx] = false;
+                        div.classList.remove('correct', 'wrong');
+                    });
+
+                    btnGroup.appendChild(btnTrue);
+                    btnGroup.appendChild(btnFalse);
+                    div.appendChild(textSpan);
+                    div.appendChild(btnGroup);
+                    container.appendChild(div);
+
+                    // если уже есть выбранное значение, восстанавливаем
+                    if (selected[index] !== undefined && selected[index] !== null) {
+                        const val = selected[index];
+                        if (val === true) {
+                            btnTrue.classList.add('selected-true');
+                        } else {
+                            btnFalse.classList.add('selected-false');
+                        }
+                    }
+                });
+            }
+
+            // Проверка
+            function checkAnswers() {
+                checked = true;
+                let correctCount = 0;
+                const items = container.querySelectorAll('.question-item');
+
+                items.forEach((item, idx) => {
+                    const userAns = selected[idx];
+                    const correctAns = (item.dataset.correct === 'true'); // строка в dataset
+
+                    // Если ответ не выбран, считаем как неправильный (или можно пропустить)
+                    if (userAns === null || userAns === undefined) {
+                        item.classList.add('wrong');
+                        // но не увеличиваем счетчик
+                    } else {
+                        if (userAns === correctAns) {
+                            correctCount++;
+                            item.classList.add('correct');
+                        } else {
+                            item.classList.add('wrong');
+                        }
+                    }
+
+                    // Блокируем кнопки
+                    const btns = item.querySelectorAll('.btn-choice');
+                    btns.forEach(btn => btn.disabled = true);
+                });
+
+                // Показываем результат
+                scoreDisplay.textContent = correctCount;
+                if (correctCount === 8) {
+                    feedbackMsg.textContent = ' 💯 PERFECT! You\'re the queen of Wisteria Lane!';
+                } else if (correctCount >= 6) {
+                    feedbackMsg.textContent = ' 🌸 Good job, you know your drama!';
+                } else {
+                    feedbackMsg.textContent = ' 🍸 Watch the video again and slay next time!';
+                }
+                resultBox.classList.add('show');
+                checkBtn.disabled = true;
+            }
+
+            // Сброс
+            function resetAll() {
+                checked = false;
+                selected = new Array(questions.length).fill(null);
+                // Очищаем классы у вопросов
+                const items = container.querySelectorAll('.question-item');
+                items.forEach(item => {
+                    item.classList.remove('correct', 'wrong');
+                    const btns = item.querySelectorAll('.btn-choice');
+                    btns.forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('selected-true', 'selected-false');
+                    });
+                });
+                resultBox.classList.remove('show');
+                checkBtn.disabled = false;
+                // Сбросим selected в null и перерендерим для чистоты
+                // Но лучше просто пересоздать вопросы, чтобы все было свежо
+                renderQuestions();
+                // После перерендера selected уже заполнен null, но мы его пересоздаем
+                // Однако selected уже массив null, но renderQuestions использует его значения
+                // Мы уже вызвали renderQuestions, но он пересоздает DOM, используя selected (который сейчас null)
+                // Поэтому вызываем renderQuestions после обнуления
+                // Но мы вызвали renderQuestions в конце, так что все ок.
+                // Дополнительно: нужно сбросить selected на null перед рендером
+                // Так как renderQuestions использует текущий selected, обнулим его
+                selected = new Array(questions.length).fill(null);
+                // и перерендерим заново
+                renderQuestions();
+                // Также нужно убедиться, что checkBtn не disabled
+                checkBtn.disabled = false;
+                resultBox.classList.remove('show');
+            }
+
+            // Инициализация
+            function init() {
+                selected = new Array(questions.length).fill(null);
+                renderQuestions();
+                checkBtn.disabled = false;
+                resultBox.classList.remove('show');
+
+                // Обработчики
+                checkBtn.addEventListener('click', function() {
+                    // Проверяем, все ли выбрано
+                    const allSelected = selected.every(val => val !== null && val !== undefined);
+                    if (!allSelected) {
+                        // Можно подсветить, что не все выбрано, но для простоты просто проверяем
+                        // Но мы разрешим проверку, просто невыбранные будут считаться неправильными
+                        // Можно предупредить, но лучше просто проверить
+                    }
+                    checkAnswers();
+                });
+
+                resetBtn.addEventListener('click', function() {
+                    resetAll();
+                });
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
